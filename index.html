@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#344f42">
+  <meta name="description" content="Un pequeño rincón al que volver. Un mensaje cada día y algo bonito que cultivar.">
+  <title>Cultiva cosas bonitas</title>
+  <link rel="icon" href="recursos/brote.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/regalos.js" defer></script>
+  <script src="js/mensajes.js" defer></script>
+  <script src="js/fechas.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#mensaje">Saltar al mensaje</a>
+  <header class="cabecera contenedor">
+    <a class="marca" href="./" aria-label="Cultiva cosas bonitas, inicio">
+      <img src="recursos/brote.svg" width="30" height="38" alt="">
+      <span>Cultiva<br><strong>cosas bonitas</strong></span>
+    </a>
+    <span class="lema" id="lema">Un poquito de verde. Un ratito para ti.</span>
+    <span class="sello">Hecho para crecer</span>
+  </header>
+
+  <main class="contenedor">
+    <section class="introduccion" aria-labelledby="bienvenida">
+      <p class="ceja" id="saludo">TU PEQUEÑO RINCÓN VERDE</p>
+      <h1 id="bienvenida">Las cosas bonitas<br>también se cultivan.</h1>
+      <p class="entradilla" id="introduccion">Un poco de agua, algo de luz y unas palabras para acompañarte. Este rincón crece contigo, día a día.</p>
+      <p class="grupos-regalo" id="grupos-regalo" hidden></p>
+    </section>
+
+    <div class="jardin">
+      <section class="tarjeta-mensaje" aria-labelledby="titulo-mensaje">
+        <div class="cabecera-tarjeta">
+          <span class="etiqueta"><span class="punto" aria-hidden="true"></span><span id="titulo-mensaje">PARA HOY</span></span>
+          <time id="fecha"></time>
+        </div>
+        <div class="mensaje-contenido" id="mensaje" tabindex="-1" aria-live="polite" aria-atomic="true">
+          <span class="comilla" aria-hidden="true">“</span>
+          <p class="texto-mensaje" id="texto-mensaje">Hoy también hay sitio para algo bonito.</p>
+          <p class="categoria" id="categoria">Una semilla para tu día</p>
+        </div>
+        <div id="felicitaciones" class="felicitaciones" hidden></div>
+        <div class="acciones">
+          <button class="boton-principal" id="otro-mensaje" type="button">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M17 14l3 3-3 3M4 17h3c1.4 0 2.5-1.2 3.5-3M14 9c1-1.3 2-2 3-2h3M17 4l3 3-3 3"/></svg>
+            Descubrir otro mensaje
+          </button>
+          <button class="boton-texto" id="volver-hoy" type="button" hidden>Volver a hoy</button>
+        </div>
+        <p class="nota" id="nota-mensaje">Una nueva semilla cada día. Vuelve cuando quieras.</p>
+      </section>
+
+      <aside class="tarjeta-planta" aria-labelledby="nombre-planta">
+        <div class="fondo-botanico" aria-hidden="true"></div>
+        <span class="ceja">ALGO BONITO ESTÁ CRECIENDO</span>
+        <img class="planta" id="ilustracion-planta" src="recursos/olivo.svg" width="340" height="390" alt="Ilustración de un pequeño olivo en una maceta de terracota">
+        <div class="ficha-planta">
+          <span class="nombre-latino" id="nombre-latino">Olea europaea</span>
+          <h2 id="nombre-planta">Un olivo para acompañarte</h2>
+          <p id="simbolo-planta">De raíces tranquilas y hojas que se quedan. Un pequeño recordatorio de lo que merece tiempo.</p>
+        </div>
+      </aside>
+    </div>
+
+    <section class="dedicatoria" aria-labelledby="titulo-dedicatoria">
+      <div class="icono-flor" aria-hidden="true">✳</div>
+      <div>
+        <p class="ceja" id="titulo-dedicatoria">DE UNA MACETA A OTRA</p>
+        <p class="texto-dedicatoria" id="dedicatoria">Hay regalos que no se terminan al abrirlos. Ojalá este te acompañe muchos días, con un poco de verde y unas palabras a tiempo.</p>
+        <p class="firma" id="firma">Con cariño, de quien te regala este rincón.</p>
+      </div>
+    </section>
+
+    <section class="como-crece" aria-labelledby="titulo-como">
+      <h2 id="titulo-como">Lo pequeño también cuenta.</h2>
+      <p>Cuida tu planta, busca un poquito de luz<br class="salto-desktop"> y vuelve por aquí cuando te apetezca.</p>
+      <span class="ramita" aria-hidden="true">❧</span>
+    </section>
+    <noscript><p class="sin-js">Activa JavaScript para ver los mensajes diarios y la dedicatoria de tu regalo.</p></noscript>
+  </main>
+
+  <footer class="pie contenedor">
+    <span>Una iniciativa de <strong>ClaBe</strong> <span aria-hidden="true">·</span> Claudia y Belén.</span>
+    <button class="boton-texto" id="abrir-privacidad" type="button" aria-haspopup="dialog">Tu privacidad</button>
+  </footer>
+  <dialog id="privacidad" aria-labelledby="titulo-privacidad">
+    <h2 id="titulo-privacidad">Un rincón sencillo y público</h2>
+    <p>Esta web no usa cookies, analítica, publicidad ni registros. No guarda tus visitas ni tus mensajes en el navegador.</p>
+    <p>Los nombres, los grupos y las fechas configurados en los regalos son públicos. Por eso usamos solo nombres de pila y cumpleaños sin año. El identificador de la URL personaliza la página; no es una contraseña.</p>
+    <p>Al publicarse en GitHub Pages, el alojamiento puede tratar datos técnicos de conexión según su propia política de privacidad.</p>
+    <form method="dialog"><button class="boton-principal">Cerrar</button></form>
+  </dialog>
+  <div id="celebracion" class="celebracion" aria-hidden="true"></div>
+</body>
