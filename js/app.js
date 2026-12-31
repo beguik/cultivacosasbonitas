@@ -131,7 +131,7 @@ function iniciarAplicacion() {
   let temporizadorConfeti;
   let movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   let nodos = {};
-  ['saludo', 'bienvenida', 'introduccion', 'lema', 'grupos-regalo', 'fecha', 'titulo-mensaje', 'texto-mensaje', 'categoria', 'felicitaciones', 'otro-mensaje', 'volver-hoy', 'nota-mensaje', 'dedicatoria', 'firma', 'ilustracion-planta', 'nombre-latino', 'nombre-planta', 'simbolo-planta', 'mensaje', 'celebracion', 'privacidad', 'abrir-privacidad'].forEach(function (id) {
+  ['saludo', 'bienvenida', 'introduccion', 'lema', 'fecha', 'titulo-mensaje', 'texto-mensaje', 'categoria', 'felicitaciones', 'otro-mensaje', 'volver-hoy', 'nota-mensaje', 'dedicatoria', 'firma', 'ilustracion-planta', 'nombre-latino', 'nombre-planta', 'simbolo-planta', 'mensaje', 'celebracion', 'privacidad', 'abrir-privacidad'].forEach(function (id) {
     nodos[id] = document.getElementById(id);
   });
 
@@ -147,10 +147,6 @@ function iniciarAplicacion() {
         : 'Un poco de agua, algo de luz y unas palabras para acompañarte. Este rincón crece contigo, día a día.');
     }
     ponerTexto('dedicatoria', regalo.dedicatoria);
-    let grupos = gruposDelRegalo(regalo);
-    nodos['grupos-regalo'].hidden = grupos.length === 0;
-    let etiquetaGrupos = grupos.length === 1 ? '{Tu|Vuestro} grupo: ' : '{Tus|Vuestros} grupos: ';
-    ponerTexto('grupos-regalo', etiquetaGrupos + grupos.map(function (grupo) { return grupo.nombre; }).join(' · '));
     ponerTexto('lema', 'Un poquito de verde. Un ratito para {ti}.');
     ponerTexto('firma', regalo.firma);
     let planta = PLANTAS[regalo.planta] || PLANTAS.olivo;
@@ -193,6 +189,7 @@ function iniciarAplicacion() {
     ponerTexto('nota-mensaje', 'Una nueva semilla cada día. Vuelve cuando quieras.');
     nodos['volver-hoy'].hidden = true;
     crearFelicitaciones();
+    nodos.felicitaciones.classList.add('con-titulo-principal');
     if (animar) animarMensaje();
   }
 
@@ -216,6 +213,7 @@ function iniciarAplicacion() {
     ponerTexto('titulo-mensaje', 'OTRA SEMILLA');
     ponerTexto('nota-mensaje', 'El mensaje de hoy sigue aquí, por si {quieres} volver.');
     nodos['volver-hoy'].hidden = false;
+    nodos.felicitaciones.classList.remove('con-titulo-principal');
     // Las felicitaciones siguen visibles también al descubrir otros mensajes.
     animarMensaje();
   }
@@ -285,4 +283,93 @@ function iniciarAplicacion() {
   programarMedianoche();
 }
 
-if (typeof document !== 'undefined') iniciarAplicacion();
+/* Deslizamiento nativo con CSS Scroll Snap: no se bloquean el gesto vertical
+   ni la ampliación. Botones, teclado y gestos comparten el mismo estado. */
+function iniciarGaleria() {
+  let galeria = document.getElementById('galeria');
+  let tarjetas = Array.from(document.querySelectorAll('.tarjeta-historia'));
+  let pasos = Array.from(document.querySelectorAll('.paso'));
+  let anterior = document.getElementById('tarjeta-anterior');
+  let siguiente = document.getElementById('tarjeta-siguiente');
+  let nombre = document.getElementById('nombre-tarjeta');
+  let contador = document.getElementById('contador-tarjetas');
+  let pista = document.getElementById('pista-gesto');
+  let movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let indiceActual = 0;
+  let temporizadorDesplazamiento;
+
+  function marcarTarjeta(indice) {
+    let nuevoIndice = Math.max(0, Math.min(tarjetas.length - 1, indice));
+    let tarjetaAnterior = tarjetas[indiceActual];
+    // Evita dejar el foco dentro de una tarjeta que va a ser inerte.
+    if (nuevoIndice !== indiceActual && tarjetaAnterior.contains(document.activeElement)) {
+      galeria.focus({ preventScroll: true });
+    }
+    indiceActual = nuevoIndice;
+    tarjetas.forEach(function (tarjeta, posicion) {
+      let activa = posicion === indiceActual;
+      tarjeta.inert = !activa;
+      tarjeta.setAttribute('aria-hidden', String(!activa));
+    });
+    pasos.forEach(function (paso, posicion) {
+      paso.disabled = false;
+      if (posicion === indiceActual) paso.setAttribute('aria-current', 'step');
+      else paso.removeAttribute('aria-current');
+      paso.classList.toggle('paso-visitado', posicion < indiceActual);
+    });
+    anterior.disabled = indiceActual === 0;
+    siguiente.disabled = indiceActual === tarjetas.length - 1;
+    nombre.textContent = tarjetas[indiceActual].dataset.nombre;
+    contador.textContent = (indiceActual + 1) + ' / ' + tarjetas.length;
+    pista.textContent = indiceActual === tarjetas.length - 1 ? 'Desliza para volver' : 'Desliza para descubrir más';
+  }
+
+  function irATarjeta(indice) {
+    marcarTarjeta(indice);
+    galeria.scrollTo({
+      left: indiceActual * galeria.clientWidth,
+      behavior: movimientoReducido.matches ? 'auto' : 'smooth'
+    });
+  }
+
+  anterior.addEventListener('click', function () { irATarjeta(indiceActual - 1); });
+  siguiente.addEventListener('click', function () { irATarjeta(indiceActual + 1); });
+  pasos.forEach(function (paso) {
+    paso.addEventListener('click', function () { irATarjeta(Number(paso.dataset.tarjeta)); });
+  });
+  galeria.addEventListener('scroll', function () {
+    clearTimeout(temporizadorDesplazamiento);
+    // Esperar al final del gesto evita anunciar tarjetas intermedias.
+    temporizadorDesplazamiento = setTimeout(function () {
+      if (galeria.clientWidth) marcarTarjeta(Math.round(galeria.scrollLeft / galeria.clientWidth));
+    }, 140);
+  }, { passive: true });
+  galeria.addEventListener('keydown', function (evento) {
+    if (evento.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    let destino;
+    if (evento.key === 'ArrowRight') destino = indiceActual + 1;
+    if (evento.key === 'ArrowLeft') destino = indiceActual - 1;
+    if (evento.key === 'Home') destino = 0;
+    if (evento.key === 'End') destino = tarjetas.length - 1;
+    if (destino === undefined) return;
+    evento.preventDefault();
+    irATarjeta(destino);
+  });
+  window.addEventListener('resize', function () {
+    // Al girar el móvil se conserva la tarjeta elegida y se ajusta su ancho.
+    clearTimeout(temporizadorDesplazamiento);
+    galeria.scrollTo({ left: indiceActual * galeria.clientWidth, behavior: 'auto' });
+  });
+  document.querySelector('.saltar').addEventListener('click', function (evento) {
+    evento.preventDefault();
+    irATarjeta(0);
+    document.getElementById('mensaje').focus({ preventScroll: true });
+  });
+  marcarTarjeta(0);
+  galeria.scrollTo({ left: 0, behavior: 'auto' });
+}
+
+if (typeof document !== 'undefined') {
+  iniciarAplicacion();
+  iniciarGaleria();
+}
