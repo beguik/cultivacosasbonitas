@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 390">
+  <title>Olivo: etapa 2 de 4</title>
+  <defs>
+    <linearGradient id="pot" x2="1" y2=".3">
+      <stop stop-color="#b98465" />
+      <stop offset=".5" stop-color="#d0a184" />
+      <stop offset="1" stop-color="#bc8867" />
+    </linearGradient>
+    <g id="leaf">
+      <path d="M0 0C-22-5-31-21-26-35-9-33 2-17 0 0Z" fill="#7f936d" />
+      <path d="m0 0-23-31" fill="none" stroke="#c5ceaf" stroke-width=".8" />
+    </g>
+    <g id="pale">
+      <path d="M0 0C-22-5-31-21-26-35-9-33 2-17 0 0Z" fill="#9dac86" />
+      <path d="m0 0-23-31" fill="none" stroke="#d5dbc2" stroke-width=".8" />
+    </g>
+    <g id="maceta">
+      <path d="m119 289 13 67q39 17 78 0l13-67Z" fill="url(#pot)" />
+      <path d="M115 283q55-14 112 0v19q-56 12-112 0Z" fill="#c18f70" />
+      <ellipse cx="171" cy="283" rx="56" ry="10" fill="#d5aa8b" />
+      <ellipse cx="171" cy="283" rx="46" ry="6" fill="#635e42" />
+      <path d="M170 283v-16" stroke="#81946b" stroke-width="4" />
+    </g>
+  </defs>
+  <ellipse cx="173" cy="365" rx="77" ry="9" fill="#647548" opacity=".1" />
+  <g id="etapa-2" data-etapa="2">
+    <path d="M170 288Q166 225 172 157M169 247Q141 224 131 194M169 229Q199 207 213 180" fill="none" stroke="#7a8060" stroke-width="3.5" stroke-linecap="round" />
+    <use href="#leaf" transform="translate(172 173) rotate(28) scale(0.76)" />
+    <use href="#leaf" transform="translate(171 198) rotate(112) scale(0.76)" />
+    <use href="#leaf" transform="translate(169 228) rotate(23) scale(0.8)" />
+    <use href="#leaf" transform="translate(169 253) rotate(110) scale(0.7)" />
+    <use href="#leaf" transform="translate(135 206) rotate(-18) scale(0.76)" />
+    <use href="#leaf" transform="translate(148 228) rotate(90) scale(0.7)" />
+    <use href="#leaf" transform="translate(210 190) rotate(80) scale(0.72)" />
+    <use href="#leaf" transform="translate(196 214) rotate(136) scale(0.8)" />
+  </g>
+  <use href="#maceta" />
+</svg>

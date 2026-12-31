@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 390">
+  <title>Margarita: etapa 1 de 4</title>
+  <defs>
+    <linearGradient id="pot" x2="1" y2=".3">
+      <stop stop-color="#b98465" />
+      <stop offset=".5" stop-color="#d0a184" />
+      <stop offset="1" stop-color="#bc8867" />
+    </linearGradient>
+    <g id="petals" fill="#fffdf2" stroke="#dfdfce" stroke-width=".5">
+      <ellipse cy="-19" rx="7" ry="17" />
+      <ellipse cy="19" rx="7" ry="17" />
+      <ellipse cx="19" rx="17" ry="7" />
+      <ellipse cx="-19" rx="17" ry="7" />
+    </g>
+    <g id="flower">
+      <use href="#petals" />
+      <use href="#petals" transform="rotate(45)" />
+      <circle r="10" fill="#cfb35b" />
+      <circle r="6" fill="#d9bd69" />
+      <g fill="#af963f">
+        <circle cx="-3" cy="-2" r="1" />
+        <circle cx="3" cy="1" r="1" />
+        <circle cy="4" r="1" />
+      </g>
+    </g>
+    <path id="leaf" d="M0 0C-9-25-39-22-46-37-4-44 1-16 0 0Z" fill="#879c71" />
+    <g id="maceta">
+      <path d="m119 289 13 67q39 17 78 0l13-67Z" fill="url(#pot)" />
+      <path d="M115 283q55-14 112 0v19q-56 12-112 0Z" fill="#c18f70" />
+      <ellipse cx="171" cy="283" rx="56" ry="10" fill="#d5aa8b" />
+      <ellipse cx="171" cy="283" rx="46" ry="6" fill="#635e42" />
+      <path d="M170 283v-16" stroke="#81946b" stroke-width="4" />
+    </g>
+  </defs>
+  <ellipse cx="173" cy="365" rx="77" ry="9" fill="#647548" opacity=".1" />
+  <g id="etapa-1" data-etapa="1">
+    <path d="M170 288Q164 247 162 212" fill="none" stroke="#7b8e63" stroke-width="2.5" stroke-linecap="round" />
+    <use href="#flower" transform="translate(162 208) rotate(-10) scale(0.56)" />
+    <use href="#leaf" transform="translate(166 252) rotate(12) scale(0.55)" />
+    <use href="#leaf" transform="translate(170 272) rotate(105) scale(0.5)" />
+  </g>
+  <use href="#maceta" />
+</svg>

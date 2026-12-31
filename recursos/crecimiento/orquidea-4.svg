@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 390">
+  <title>Orquídea: etapa 4 de 4</title>
+  <defs>
+    <linearGradient id="pot" x2="1" y2=".3">
+      <stop stop-color="#b98465" />
+      <stop offset=".5" stop-color="#d0a184" />
+      <stop offset="1" stop-color="#bc8867" />
+    </linearGradient>
+    <g id="flor">
+      <path d="M0 2C-29-6-43-30-26-37-12-43-2-26 0-11 5-34 25-43 33-29 41-14 17 0 0 2Z" fill="#d1afbf" />
+      <path d="M0-5C-21-24-21-48-4-48 12-48 16-25 0-5Z" fill="#ddc4d0" />
+      <path d="M0 0C-13-19-38-16-37-3c1 13 25 14 37 3 12 14 32 10 34-1 2-14-23-18-34 1Z" fill="#e4cdd5" />
+      <path d="M0 0C-15-5-17 11-6 17l6-8 7 8c13-9 7-24-7-17Z" fill="#b489a5" />
+      <path d="M-3-3 0 4 4-3" fill="#e4c57d" />
+      <path d="M-24-26-6-6M23-24 6-7M-2-36 0-14" stroke="#bd9ab2" fill="none" stroke-width=".7" />
+    </g>
+    <g id="maceta">
+      <path d="m119 289 13 67q39 17 78 0l13-67Z" fill="url(#pot)" />
+      <path d="M115 283q55-14 112 0v19q-56 12-112 0Z" fill="#c18f70" />
+      <ellipse cx="171" cy="283" rx="56" ry="10" fill="#d5aa8b" />
+      <ellipse cx="171" cy="283" rx="46" ry="6" fill="#635e42" />
+      <path d="M170 283v-16" stroke="#81946b" stroke-width="4" />
+    </g>
+    <g id="hoja-orquidea">
+      <path d="M0 0C-66 4-97-33-80-50c18-14 54 12 80 50Z" fill="#84986e" />
+      <path d="M-4-2q-42-25-63-37" fill="none" stroke="#bec9a9" stroke-width="1" />
+    </g>
+  </defs>
+  <ellipse cx="173" cy="365" rx="77" ry="9" fill="#647548" opacity=".1" />
+  <g id="etapa-4" data-etapa="4">
+    <path d="M168 287Q164 195 179 133q13-55 61-42" fill="none" stroke="#85906b" stroke-width="3" />
+    <g fill="#84986e">
+      <path d="M171 284C105 288 74 251 91 234c18-14 54 12 80 50Z" />
+      <path d="M171 282C204 234 253 231 254 251c-2 23-49 39-83 31Z" />
+      <path d="M171 280C132 255 128 224 145 221c16-2 27 33 26 59Z" fill="#97a77f" />
+    </g>
+    <g stroke="#bec9a9" fill="none" stroke-width="1">
+      <path d="M170 282q-42-25-67-37M176 280q39-27 65-28M170 280l-24-48" />
+    </g>
+    <use href="#flor" transform="translate(177 183) rotate(-15) scale(.75)" />
+    <use href="#flor" transform="translate(181 135) rotate(5) scale(.8)" />
+    <use href="#flor" transform="translate(210 104) rotate(20) scale(.73)" />
+    <ellipse cx="249" cy="95" rx="7" ry="11" fill="#b29aaf" transform="rotate(35 249 95)" />
+  </g>
+  <use href="#maceta" />
+</svg>

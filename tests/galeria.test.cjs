@@ -83,7 +83,7 @@ function preparar(opciones = {}) {
     setTimeout: function (callback, demora) { let id = ++siguienteTemporizador; temporizadores.set(id, { callback, demora }); return id; },
     clearTimeout: function (id) { temporizadores.delete(id); }
   });
-  ['regalos', 'mensajes', 'fechas', 'app'].forEach(function (archivo) {
+  ['regalos', 'mensajes', 'fechas', 'crecimiento', 'app'].forEach(function (archivo) {
     VM.runInContext(FS.readFileSync(PATH.join(RAIZ, 'js', archivo + '.js'), 'utf8'), contexto);
   });
   contexto.document = documento;
@@ -97,6 +97,7 @@ function preparar(opciones = {}) {
       });
     },
     redimensionar: function (ancho) { nodos.galeria.clientWidth = ancho; (eventosVentana.resize || []).forEach(function (callback) { callback(); }); },
+    enfocar: function () { (eventosVentana.focus || []).forEach(function (callback) { callback(); }); },
     tecla: function (valor, objetivo) {
       let evento = { key: valor, target: objetivo || nodos.galeria, prevenido: false, preventDefault: function () { this.prevenido = true; } };
       nodos.galeria.emitir('keydown', evento);
@@ -108,7 +109,7 @@ function preparar(opciones = {}) {
 TEST('La primera tarjeta saluda a la persona y solo ella es interactiva', function () {
   let vista = preparar();
   ASSERT.equal(vista.nodos.saludo.textContent, 'Hola, Claudia.');
-  ASSERT.equal(vista.nodos['ilustracion-planta'].src, 'recursos/orquidea.svg');
+  ASSERT.equal(vista.nodos['ilustracion-planta'].src, 'recursos/crecimiento/orquidea-2.svg');
   ASSERT.equal(vista.nodos['contador-tarjetas'].textContent, '1 / 4');
   ASSERT.equal(vista.nodos['tarjeta-anterior'].disabled, true);
   ASSERT.equal(vista.nodos['tarjeta-siguiente'].disabled, false);
@@ -122,10 +123,23 @@ TEST('La tarjeta de Belén muestra la amapola en ambas URL sin un olivo provisio
   for (let id of [1, 8]) {
     let vista = preparar({ busqueda: '?r=' + id });
     ASSERT.equal(vista.nodos.saludo.textContent, 'Hola, Belén.');
-    ASSERT.equal(vista.nodos['ilustracion-planta'].src, 'recursos/amapola.svg');
+    ASSERT.equal(vista.nodos['ilustracion-planta'].src, 'recursos/crecimiento/amapola-2.svg');
     ASSERT.equal(vista.nodos['ilustracion-planta'].hidden, false);
     ASSERT.equal(vista.nodos['nombre-planta'].textContent, 'Una amapola para ti');
   }
+});
+
+TEST('La amapola cambia de etapa al volver otro día sin cambiar de tarjeta', function () {
+  let reloj = [2027, 3, 1, 23, 59];
+  let vista = preparar({ busqueda: '?r=1', fecha: reloj });
+  ASSERT.equal(vista.nodos['ilustracion-planta'].src, 'recursos/crecimiento/amapola-1.svg');
+  vista.pasos[1].click();
+  reloj[2] = 2;
+  reloj[3] = 0;
+  vista.enfocar();
+  ASSERT.equal(vista.nodos['ilustracion-planta'].src, 'recursos/crecimiento/amapola-2.svg');
+  ASSERT.equal(vista.nodos['etapa-planta'].textContent, 'Nuevos brotes · Etapa 2 de 4');
+  ASSERT.equal(vista.nodos['contador-tarjetas'].textContent, '2 / 4');
 });
 
 TEST('Los botones recorren las cuatro tarjetas sin cambiar mensaje ni dedicatoria', function () {

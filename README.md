@@ -73,6 +73,14 @@ Ejemplo de estructura usando la ficha existente de Rafa:
 
 Los campos omitidos usan los valores de `REGALO_GENERICO`. Los textos pueden adaptarse con `{ti}`, `{te}` o `{singular|plural}`.
 
+### Crecimiento de las plantas
+
+Las diez plantas tienen cuatro etapas durante doce meses desde `inicioCrecimiento`, en cada regalo de `REGALOS` (Belén se configura en `REGALO_BELEN`). La fecha provisional es `2026-12-31`; cámbiala por la fecha de entrega en formato `AAAA-MM-DD`. Crecen por el paso del tiempo, sin guardar visitas, y se quedan adultas al completar el año. El cambio de enero no reinicia las plantas. Sin una fecha válida se muestra la ilustración habitual.
+
+[Comparar las cuatro etapas en local](http://127.0.0.1:8001/pruebas/crecimiento.html): elige una planta y mueve el deslizador. La prueba visual no cambia la fecha ni la etapa de tu regalo.
+
+Las imágenes se generan desde `recursos/<planta>-etapas.svg`; tras editarlas, ejecuta `python scripts/generar-crecimiento.py`. Las versiones estáticas de `recursos/crecimiento/` funcionan directamente en GitHub Pages; Python solo es necesario para regenerarlas.
+
 ## Mensajes y fechas
 
 - [js/mensajes.js](js/mensajes.js): 365 mensajes. Cada fecha conserva su mensaje al recargar; la colección se repite cada año. Edita los textos sin reordenarlos para mantener su asociación al calendario.
@@ -88,7 +96,7 @@ Los avisos se muestran dentro de la web al acceder o al cambiar el día con la p
 Con Node instalado, sin descargar paquetes:
 
 ```sh
-node --test tests/calendario.test.cjs tests/galeria.test.cjs
+node --test tests/calendario.test.cjs tests/galeria.test.cjs tests/crecimiento.test.cjs
 ```
 
 Las pruebas verifican la lógica y los eventos; la apariencia y el gesto físico deben revisarse en móvil. Comprueba las cuatro tarjetas, textos largos, varias felicitaciones, orientación horizontal y ampliación del texto.

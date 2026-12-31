@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Diez plantas, cuatro etapas · ClaBe</title>
+  <link rel="icon" href="../recursos/brote.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/prueba-crecimiento.css?v=20261231-jardin">
+  <script src="../js/regalos.js?v=20261231-jardin" defer></script>
+  <script src="../js/prueba-crecimiento.js?v=20261231-jardin" defer></script>
+</head>
+<body>
+  <main>
+    <p class="ceja">CULTIVA COSAS BONITAS · UNA PRUEBA PARA CRECER</p>
+    <h1>Diez plantas.<br>Cuatro momentos.</h1>
+    <p class="introduccion">La maceta se queda. Cada especie conserva sus rasgos desde el comienzo y va ganando hojas, tallos o flores.</p>
+    <label class="etiqueta-planta" for="elegir-planta">Elige una planta</label>
+    <div class="selector-planta">
+      <select id="elegir-planta">
+        <option value="olivo">Olivo</option><option value="lavanda">Lavanda</option>
+        <option value="margarita">Margarita</option><option value="helecho">Helecho</option>
+        <option value="romero">Romero</option><option value="monstera">Monstera</option>
+        <option value="amapola" selected>Amapola</option><option value="girasol">Girasol</option>
+        <option value="orquidea">Orquídea</option><option value="rosa">Rosa</option>
+      </select>
+    </div>
+    <div class="vista-planta">
+      <img id="imagen-etapa" src="../recursos/crecimiento/amapola-1.svg" width="340" height="390" alt="Amapola joven con una pequeña flor roja">
+    </div>
+    <div class="estado" aria-live="polite" aria-atomic="true"><h2 id="nombre-etapa">Primeros pétalos</h2><p id="numero-etapa">Etapa 1 de 4</p></div>
+    <label for="elegir-etapa">Desliza para ver cómo cambia</label>
+    <input id="elegir-etapa" type="range" min="1" max="4" step="1" value="1">
+    <div class="etapas" aria-label="Elegir etapa">
+      <button type="button" data-etapa="1" aria-pressed="true">Primeros pétalos</button>
+      <button type="button" data-etapa="2" aria-pressed="false">Nuevos brotes</button>
+      <button type="button" data-etapa="3" aria-pressed="false">Tomando forma</button>
+      <button type="button" data-etapa="4" aria-pressed="false">En plena flor</button>
+    </div>
+    <div class="comparacion" aria-label="Las cuatro etapas juntas">
+      <figure><img src="../recursos/crecimiento/amapola-1.svg" width="170" height="195" alt="Amapola joven"><figcaption>Inicio</figcaption></figure>
+      <figure><img src="../recursos/crecimiento/amapola-2.svg" width="170" height="195" alt="Amapola con nuevos brotes"><figcaption>Más hojas</figcaption></figure>
+      <figure><img src="../recursos/crecimiento/amapola-3.svg" width="170" height="195" alt="Amapola con dos flores"><figcaption>Más tallos</figcaption></figure>
+      <figure><img src="../recursos/crecimiento/amapola-4.svg" width="170" height="195" alt="Amapola adulta con cuatro flores"><figcaption>En plena flor</figcaption></figure>
+    </div>
+    <p class="nota">Esta vista permite comparar las etapas. Tu regalo elegirá la suya con el paso del tiempo.</p>
+    <a id="abrir-regalo" href="../?r=1">Ver esta planta en un regalo</a>
+  </main>
+</body>
+</html>

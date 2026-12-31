@@ -131,7 +131,7 @@ function iniciarAplicacion() {
   let temporizadorConfeti;
   let movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   let nodos = {};
-  ['saludo', 'bienvenida', 'introduccion', 'lema', 'fecha', 'titulo-mensaje', 'texto-mensaje', 'categoria', 'felicitaciones', 'otro-mensaje', 'volver-hoy', 'nota-mensaje', 'dedicatoria', 'firma', 'ilustracion-planta', 'nombre-latino', 'nombre-planta', 'simbolo-planta', 'mensaje', 'celebracion', 'privacidad', 'abrir-privacidad'].forEach(function (id) {
+  ['saludo', 'bienvenida', 'introduccion', 'lema', 'fecha', 'titulo-mensaje', 'texto-mensaje', 'categoria', 'felicitaciones', 'otro-mensaje', 'volver-hoy', 'nota-mensaje', 'dedicatoria', 'firma', 'ilustracion-planta', 'nombre-latino', 'etapa-planta', 'nombre-planta', 'simbolo-planta', 'mensaje', 'celebracion', 'privacidad', 'abrir-privacidad'].forEach(function (id) {
     nodos[id] = document.getElementById(id);
   });
 
@@ -150,12 +150,18 @@ function iniciarAplicacion() {
     ponerTexto('lema', 'Un poquito de verde. Un ratito para {ti}.');
     ponerTexto('firma', regalo.firma);
     let planta = PLANTAS[regalo.planta] || PLANTAS.olivo;
-    nodos['ilustracion-planta'].src = planta.ilustracion;
-    nodos['ilustracion-planta'].alt = planta.alt;
-    nodos['ilustracion-planta'].hidden = false;
     ponerTexto('nombre-latino', planta.latin);
     ponerTexto('nombre-planta', planta.nombre);
     ponerTexto('simbolo-planta', planta.simbolo);
+  }
+
+  function actualizarPlanta() {
+    let aspecto = obtenerAspectoPlanta(regalo, hoy);
+    nodos['ilustracion-planta'].src = aspecto.ilustracion;
+    nodos['ilustracion-planta'].alt = aspecto.alt;
+    nodos['ilustracion-planta'].hidden = false;
+    nodos['etapa-planta'].hidden = aspecto.etapa === null;
+    ponerTexto('etapa-planta', aspecto.etapa === null ? '' : aspecto.nombreEtapa + ' · Etapa ' + aspecto.etapa + ' de ' + PLANTAS[regalo.planta].crecimiento.etapas.length);
   }
 
   function animarMensaje() {
@@ -237,6 +243,7 @@ function iniciarAplicacion() {
   }
 
   function prepararDia() {
+    actualizarPlanta();
     nodos.fecha.dateTime = [hoy.getFullYear(), String(hoy.getMonth() + 1).padStart(2, '0'), String(hoy.getDate()).padStart(2, '0')].join('-');
     nodos.fecha.textContent = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long' }).format(hoy);
     felicitaciones = obtenerFelicitaciones(regalo, hoy);

@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 390">
+  <title>Romero: etapa 4 de 4</title>
+  <defs>
+    <linearGradient id="pot" x2="1" y2=".3">
+      <stop stop-color="#b98465" />
+      <stop offset=".5" stop-color="#d0a184" />
+      <stop offset="1" stop-color="#bc8867" />
+    </linearGradient>
+    <g id="rama">
+      <path d="M0 0V-153" stroke="#8a8b66" stroke-width="2.5" />
+      <g fill="#7f9873">
+        <path d="M0-15Q-27-24-25-46-9-34 0-15M0-42Q-28-51-24-74-7-58 0-42M0-70Q-24-82-18-101-4-85 0-70M0-98Q-21-113-13-129-3-114 0-98M0-126Q-12-142 0-161 8-141 0-126" />
+      </g>
+      <g fill="#a0ae8b">
+        <path d="M0-23Q25-35 22-57 5-44 0-23M0-51Q27-66 20-87 5-71 0-51M0-81Q23-96 14-114 3-99 0-81M0-110Q17-123 10-141 2-130 0-110" />
+      </g>
+    </g>
+    <g id="flor">
+      <path d="M0 0q-13-7-9-12 5-5 10 5 5-12 10-5 4 5-8 12Z" fill="#acafd0" />
+      <path d="M0 0q0 10 6 6 5-4-6-6" fill="#8f98bd" />
+    </g>
+    <g id="maceta">
+      <path d="m119 289 13 67q39 17 78 0l13-67Z" fill="url(#pot)" />
+      <path d="M115 283q55-14 112 0v19q-56 12-112 0Z" fill="#c18f70" />
+      <ellipse cx="171" cy="283" rx="56" ry="10" fill="#d5aa8b" />
+      <ellipse cx="171" cy="283" rx="46" ry="6" fill="#635e42" />
+      <path d="M170 283v-16" stroke="#81946b" stroke-width="4" />
+    </g>
+  </defs>
+  <ellipse cx="173" cy="365" rx="77" ry="9" fill="#647548" opacity=".1" />
+  <g id="etapa-4" data-etapa="4">
+    <use href="#rama" transform="translate(169 290) rotate(-39) scale(.95)" />
+    <use href="#rama" transform="translate(174 290) rotate(35) scale(1.04)" />
+    <use href="#rama" transform="translate(166 289) rotate(-15) scale(1.25)" />
+    <use href="#rama" transform="translate(175 290) rotate(13) scale(1.32)" />
+    <use href="#flor" transform="translate(151 155)" />
+    <use href="#flor" transform="translate(192 127) scale(.8)" />
+    <use href="#flor" transform="translate(222 206) scale(.8)" />
+    <use href="#flor" transform="translate(113 202) scale(.7)" />
+    <use href="#flor" transform="translate(180 172) scale(.8)" />
+  </g>
+  <use href="#maceta" />
+</svg>

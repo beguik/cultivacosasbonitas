@@ -6,7 +6,7 @@ const PATH = require('node:path');
 const TEST = require('node:test');
 const ASSERT = require('node:assert/strict');
 const CONTEXTO = VM.createContext({ URLSearchParams });
-['regalos', 'mensajes', 'fechas', 'app'].forEach(function (archivo) {
+['regalos', 'mensajes', 'fechas', 'crecimiento', 'app'].forEach(function (archivo) {
   VM.runInContext(FS.readFileSync(PATH.join(__dirname, '../js', archivo + '.js'), 'utf8'), CONTEXTO);
 });
 function evaluar(codigo) { return VM.runInContext(codigo, CONTEXTO); }
