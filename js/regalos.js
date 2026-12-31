@@ -102,7 +102,7 @@ const DEDICATORIA_AMIGOS = {
    Son claves de configuración públicas, no datos secretos ni apellidos. */
 const PERSONAS = {
   claudia: { nombre: 'Claudia', cumple: { dia: 14, mes: 5 } },
-  belen: { nombre: 'Belén', cumple: null },
+  belen: { nombre: 'Belén', cumple: { dia: 7, mes: 11 } },
   mari: { nombre: 'Mari', cumple: { dia: 28, mes: 11 } },
   mariCarmen: { nombre: 'Mari Carmen', cumple: { dia: 2, mes: 12 } },
   joaquinDV: { nombre: 'Joaquín', cumple: { dia: 22, mes: 3 } },
@@ -127,7 +127,29 @@ const GRUPOS = {
   }
 };
 
+/* Una sola configuración para la URL principal de Belén (?r=1) y su antigua
+   URL (?r=8), que se conserva para no romper enlaces o etiquetas existentes. */
+const REGALO_BELEN = {
+  destinatarios: [{ personaId: 'belen' }],
+  planta: 'amapola',
+  fechasEspeciales: [
+    {
+      dia: 8,
+      mes: 9,
+      titulo: '¡Feliz santo, Belén!',
+      mensaje: 'Hoy también hay una excusa para dedicarte un rato y celebrar algo pequeño. Que tengas un buen día, Belén.'
+    },
+    {
+      dia: 5,
+      mes: 11,
+      titulo: 'Feliz aniversario, Belén y Antonio',
+      mensaje: 'Por aquel 5 de noviembre y por la vida que compartís. Que no falten las risas, los planes y un rato para vosotros.'
+    }
+  ]
+};
+
 const REGALOS = {
+  '1': REGALO_BELEN,
   /* URL personales. Los campos omitidos usan los textos genéricos.
      Añade bienvenida, dedicatoria, firma o fechasEspeciales para personalizarlos.
      Las plantas son asignaciones iniciales que puedes cambiar libremente. */
@@ -153,7 +175,7 @@ const REGALOS = {
       }
     ]
   },
-  '8': { destinatarios: [{ personaId: 'belen' }], planta: 'orquidea' },
+  '8': REGALO_BELEN, // Acceso anterior al mismo regalo, sin duplicar sus datos.
   '9': {
     ...DEDICATORIA_FAMILIAR,
     destinatarios: [{ personaId: 'mari' }],

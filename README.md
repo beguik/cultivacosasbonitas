@@ -23,7 +23,7 @@ El parámetro `?r=` identifica el regalo. **Conserva su identificador** para pod
 | Persona | ID del regalo | Web |
 | --- | --- | --- |
 | Claudia | 7 | [Abrir](https://beguik.github.io/cultivacosasbonitas/?r=7) |
-| Belén | 8 | [Abrir](https://beguik.github.io/cultivacosasbonitas/?r=8) |
+| Belén | 1 | [Abrir](https://beguik.github.io/cultivacosasbonitas/?r=1) |
 | Mari | 9 | [Abrir](https://beguik.github.io/cultivacosasbonitas/?r=9) |
 | Mari Carmen | 10 | [Abrir](https://beguik.github.io/cultivacosasbonitas/?r=10) |
 | Joaquín (`joaquinDV`) | 11 | [Abrir](https://beguik.github.io/cultivacosasbonitas/?r=11) |
@@ -37,6 +37,8 @@ El parámetro `?r=` identifica el regalo. **Conserva su identificador** para pod
 | Rafa | 19 | [Abrir](https://beguik.github.io/cultivacosasbonitas/?r=19) |
 
 Para probar cualquiera en local, usa `http://127.0.0.1:8001/?r=ID`.
+
+La URL principal de Belén es `?r=1`; `?r=8` se conserva como acceso al mismo regalo. Su planta y fechas especiales se editan una sola vez en `REGALO_BELEN`.
 
 ## Editar los datos
 

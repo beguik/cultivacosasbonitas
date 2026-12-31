@@ -48,7 +48,7 @@ TEST('La misma fecha mantiene mensaje aunque cambie la hora o se repita la consu
 });
 
 TEST('Un identificador inexistente o heredado muestra el regalo genérico', function () {
-  for (let busqueda of ['', '?r=', '?r=1', '?r=2', '?r=3', '?r=4', '?r=5', '?r=6', '?r=404', '?r=constructor', '?r=__proto__', '?r=toString', '?r=%3Cscript%3E']) {
+  for (let busqueda of ['', '?r=', '?r=2', '?r=3', '?r=4', '?r=5', '?r=6', '?r=404', '?r=constructor', '?r=__proto__', '?r=toString', '?r=%3Cscript%3E']) {
     ASSERT.equal(evaluar('obtenerRegalo(' + JSON.stringify(busqueda) + ') === REGALO_GENERICO'), true);
   }
   ASSERT.equal(evaluar('obtenerRegalo("?r=7").destinatarios[0].nombre'), 'Claudia');
@@ -109,7 +109,7 @@ TEST('Las URL personales resuelven nombres, planta y textos por defecto', functi
   ASSERT.equal(evaluar('gruposDelRegalo(obtenerRegalo("?r=8")).map(function(g){return g.nombre;}).join(",")'), 'Familia,Amigos');
   ASSERT.equal(evaluar('gruposDelRegalo(obtenerRegalo("?r=16")).map(function(g){return g.nombre;}).join(",")'), 'Amigos');
   ASSERT.equal(evaluar('gruposDelRegalo(REGALO_GENERICO).length'), 0);
-  ASSERT.equal(evaluar('obtenerRegalo("?r=8").planta'), 'orquidea');
+  ASSERT.equal(evaluar('obtenerRegalo("?r=8").planta'), 'amapola');
   ASSERT.equal(evaluar('obtenerRegalo("?r=8").dedicatoria'), evaluar('REGALO_GENERICO.dedicatoria'));
   ASSERT.equal(evaluar('REGALOS["8"].destinatarios[0].nombre'), undefined);
 });
@@ -118,6 +118,24 @@ TEST('Las fechas pendientes no generan cumpleaños inventados', function () {
   conCumples({}, function () {
     ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=8"),new Date(2026,6,9)).length'), 0);
   });
+});
+
+TEST('La URL principal de Belén y la anterior comparten datos y felicitaciones', function () {
+  ASSERT.equal(evaluar('REGALOS["1"] === REGALOS["8"]'), true);
+  ASSERT.equal(evaluar('JSON.stringify(obtenerRegalo("?r=1"))'), evaluar('JSON.stringify(obtenerRegalo("?r=8"))'));
+  ASSERT.equal(evaluar('obtenerRegalo("?r=1").destinatarios[0].nombre'), 'Belén');
+  ASSERT.equal(evaluar('obtenerRegalo("?r=1").planta'), 'amapola');
+  ASSERT.equal(evaluar('gruposDelRegalo(obtenerRegalo("?r=1")).map(function(g){return g.nombre;}).join(",")'), 'Familia,Amigos');
+  for (let id of ['1', '8']) {
+    ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=' + id + '"),new Date(2027,10,7))[0].titulo'), '¡Feliz cumpleaños, Belén!');
+    ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=' + id + '"),new Date(2027,10,7)).length'), 1);
+    ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=' + id + '"),new Date(2027,8,8))[0].titulo'), '¡Feliz santo, Belén!');
+    ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=' + id + '"),new Date(2027,10,5))[0].titulo'), 'Feliz aniversario, Belén y Antonio');
+  }
+  ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=7"),new Date(2027,10,7))[0].titulo'), 'Hoy es el cumpleaños de Belén');
+  ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=18"),new Date(2027,10,7))[0].titulo'), 'Hoy es el cumpleaños de Belén');
+  ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=7"),new Date(2027,8,8)).length'), 0);
+  ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=7"),new Date(2027,10,5)).length'), 0);
 });
 
 function conCumples(fechas, comprobar) {
@@ -140,7 +158,7 @@ TEST('Un cumpleaños compartido avisa a todos los miembros y una sola vez por UR
     }
     ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=8"),new Date(2026,6,9))[0].categoria'), 'Familia · Amigos');
     ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=15"),new Date(2026,6,9))[0].tipo'), 'cumpleanos');
-    ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=1"),new Date(2026,6,9)).length'), 0);
+    ASSERT.equal(evaluar('obtenerFelicitaciones(obtenerRegalo("?r=404"),new Date(2026,6,9)).length'), 0);
     ASSERT.equal(evaluar('obtenerFelicitaciones(REGALO_GENERICO,new Date(2026,6,9)).length'), 0);
   });
 });

@@ -7,11 +7,11 @@
   <meta name="description" content="Un pequeño rincón al que volver. Un mensaje cada día y algo bonito que cultivar.">
   <title>Cultiva cosas bonitas</title>
   <link rel="icon" href="recursos/brote.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/estilos.css">
-  <script src="js/regalos.js" defer></script>
-  <script src="js/mensajes.js" defer></script>
-  <script src="js/fechas.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <link rel="stylesheet" href="css/estilos.css?v=20261231-flor">
+  <script src="js/regalos.js?v=20261231-flor" defer></script>
+  <script src="js/mensajes.js?v=20261231-flor" defer></script>
+  <script src="js/fechas.js?v=20261231-flor" defer></script>
+  <script src="js/app.js?v=20261231-flor" defer></script>
 </head>
 <body>
   <a class="saltar" href="#mensaje">Saltar al mensaje de hoy</a>
@@ -38,7 +38,7 @@
         <h1 class="saludo" id="saludo">Hola.</h1>
         <div class="jardin-ilustrado">
           <div class="halo-planta" aria-hidden="true"></div>
-          <img class="planta" id="ilustracion-planta" src="recursos/olivo.svg" width="340" height="390" alt="Ilustración de un pequeño olivo en una maceta de terracota">
+          <img class="planta" id="ilustracion-planta" width="340" height="390" alt="" hidden>
         </div>
         <div class="mensaje-contenido" id="mensaje" tabindex="-1" aria-live="polite" aria-atomic="true">
           <p class="texto-mensaje" id="texto-mensaje">Hoy también hay sitio para algo bonito.</p>
@@ -56,9 +56,9 @@
       <section class="tarjeta-historia tarjeta-planta" id="tarjeta-planta" data-nombre="Tu planta y dedicatoria" role="group" aria-roledescription="tarjeta" aria-label="2 de 4: Tu planta y dedicatoria">
         <div class="hoja-decorativa" aria-hidden="true"><img src="recursos/brote.svg" width="40" height="48" alt=""></div>
         <p class="ceja">TU PEQUEÑO RINCÓN VERDE</p>
-        <h2 id="nombre-planta">Un olivo para acompañarte</h2>
-        <p class="nombre-latino" id="nombre-latino">Olea europaea</p>
-        <p class="descripcion-planta" id="simbolo-planta">De raíces tranquilas y hojas que se quedan. Un pequeño recordatorio de lo que merece tiempo.</p>
+        <h2 id="nombre-planta">Tu planta</h2>
+        <p class="nombre-latino" id="nombre-latino"></p>
+        <p class="descripcion-planta" id="simbolo-planta">Algo bonito está creciendo.</p>
         <section class="dedicatoria" aria-labelledby="titulo-dedicatoria">
           <h3 class="ceja" id="titulo-dedicatoria">DE UNA MACETA A OTRA</h3>
           <blockquote class="texto-dedicatoria" id="dedicatoria">Hay regalos que no se terminan al abrirlos. Ojalá este te acompañe muchos días, con un poco de verde y unas palabras a tiempo.</blockquote>

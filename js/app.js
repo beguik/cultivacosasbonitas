@@ -152,6 +152,7 @@ function iniciarAplicacion() {
     let planta = PLANTAS[regalo.planta] || PLANTAS.olivo;
     nodos['ilustracion-planta'].src = planta.ilustracion;
     nodos['ilustracion-planta'].alt = planta.alt;
+    nodos['ilustracion-planta'].hidden = false;
     ponerTexto('nombre-latino', planta.latin);
     ponerTexto('nombre-planta', planta.nombre);
     ponerTexto('simbolo-planta', planta.simbolo);

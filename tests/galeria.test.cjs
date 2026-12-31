@@ -115,6 +115,19 @@ TEST('La primera tarjeta saluda a la persona y solo ella es interactiva', functi
   ASSERT.deepEqual(vista.tarjetas.map(function (tarjeta) { return tarjeta.inert; }), [false, true, true, true]);
 });
 
+TEST('La tarjeta de Belén muestra la amapola en ambas URL sin un olivo provisional', function () {
+  let imagenInicial = HTML.match(/<img[^>]+id="ilustracion-planta"[^>]*>/)[0];
+  ASSERT.equal(imagenInicial.includes('recursos/olivo.svg'), false);
+  ASSERT.ok(imagenInicial.includes('hidden'));
+  for (let id of [1, 8]) {
+    let vista = preparar({ busqueda: '?r=' + id });
+    ASSERT.equal(vista.nodos.saludo.textContent, 'Hola, Belén.');
+    ASSERT.equal(vista.nodos['ilustracion-planta'].src, 'recursos/amapola.svg');
+    ASSERT.equal(vista.nodos['ilustracion-planta'].hidden, false);
+    ASSERT.equal(vista.nodos['nombre-planta'].textContent, 'Una amapola para ti');
+  }
+});
+
 TEST('Los botones recorren las cuatro tarjetas sin cambiar mensaje ni dedicatoria', function () {
   let vista = preparar();
   let mensaje = vista.nodos['texto-mensaje'].textContent;
